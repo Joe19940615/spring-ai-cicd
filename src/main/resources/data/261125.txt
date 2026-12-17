@@ -1,0 +1,81 @@
+Spring Framework
+- IoC / DI
+- AOP
+
+Java <- Mybatis (ORM) -> DataBase
+
+
+mybatis02.without
+ㄴ MybatisConfig
+   BoardMapper (I)
+   BoardDto
+   MybatisMain
+mybatis03/dynamic
+ㄴ BoardDto
+   BoardMapper (I)
+   MybatisMain
+
+mybatis04.spring
+ㄴ dto/
+  ㄴ BoardDto		// 생성자 0, 3 (writer, title, content), 5
+ㄴ mapper/
+  ㄴ BoardMapper (I)
+ㄴ service/
+  ㄴ BoardService
+ㄴ MybatisMain
+
+resources/
+ㄴ mybatis03/dynamic
+   ㄴ dynamic-config.xml
+      dynamic-mapper.xml
+ㄴ mybatis04/spring
+   ㄴ spring-mapper.xml
+ㄴ applicationContext.xml
+
+-----
+
+    <resultMap id="" type=""></resultMap>
+
+
+
+<Mybatis>
+
+		config (.xml / .class)
+Java Object <- datasouce (driverClassName, url, username, password) | mapper(.xml / .class -> Interface) -> DataBase
+
+
+
+<dynamic SQL>
+
+
+
+<Mybatis-Spring>
+		applicationContext.xml
+Java Object <- datasouce (driverClassName, url, username, password) | mapper(.xml / .class -> Interface) -> DataBase
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

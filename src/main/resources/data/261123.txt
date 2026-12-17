@@ -1,0 +1,120 @@
+학습 자료실 - reflection
+
+
+Spring Framework : 
+- 오픈소스 자바 엔터프라이즈 프레임워크
+- 경량 컨테이너
+- 확장 및 유지보수
+
+
+IoC / DI
+IoC : inversion of cotrol (제어 역전)
+DI : Dependency Injection (의존 주입)
+	Constructor Injection
+	Setter Injection
+
+Maven : Build / 배포 관리 툴 (pom.xml)
+
+Spring03
+ㄴ anno01.annotation_config
+   ㄴ Person
+      Address
+      AnnoMain
+ㄴ anno02.component_scan 
+   ㄴ Person
+      Address
+      AnnoMain
+ㄴ anno03.autowire_component
+   ㄴ Person
+      Address
+      AnnoMain
+
+ㄴresources
+  ㄴ beans01.xml
+     beans02.xml
+     beans03.xml
+
+Spring04
+ㄴ aop01.basic
+  ㄴ Engineer
+     Developer
+     AopMain
+ㄴ aop02.advisor
+     Worker (I)
+     Engineer
+     Developer
+     MyAspect
+     AopMain
+ㄴ aop03.config 
+  ㄴ Worker (I)
+     Engineer
+     Developer
+     MyAspect
+     AopMain
+
+
+ㄴresources
+  ㄴ aop02.xml
+     aop03.xml
+
+
+@Autowired
+
+@Component = Bean
+
+// Spring MVC
+@Controller
+@Service
+@Repository
+
+
+IoC / DI -> Bean
+.xml
+<beans>
+  <bean>
+
+
+  <context:annotation-config/>	// @Autowired
+  <context:component-scan base-package=""> // @Component + @Autowired
+
+@Component
+class
+
+@Autowired
+field
+
+------
+
+AOP (Aspect Oriented Programming) : 관점 지향 프로그래밍
+- concern : 관점. 관심사. 기능
+  ㄴ cc  (core concern) : 핵심 관심사
+     ccc (cross cutting concern) : 공통 관심사
+
+- 용어
+  Advice : 공통 관심사를 코드로
+  Pointcut : advice 를 추가해줄 위치 결정 (joinpoint)
+  Advisor : advice + pointcut
+  Aspect : 공통 관심사를 모듈화
+
+
+
+======
+
+IoC / DI
+
+.xml <bean> ref=
+Constructor / Setter Injection
+
+
+<context:component-scan base_package=""/>
+
+@Component -> Bean
+@Autowired -> Injection
+
+
+
+AOP 관점 시향 프로그래밍 : cc / ccc
+
+팀장 선정 -> 담당자 선정
+회의록 오늘부터!! => google drive (결정사항 / 후속 조치)
+

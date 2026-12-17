@@ -1,0 +1,102 @@
+Spring Initializr : boot project 구성
+
+Project : 프로젝트 관리?
+Language : 개발언어?
+Spring Boot : 4.2.0
+Group : backend.springboot
+Artifact : SpringBoot00
+Packaging : Jar			Jar : JavaARchive		War : WebARchive
+Configuration : Properties / yaml (사람이 읽기 쉽게 데이터 표현 -> 들여쓰기)
+Dependencies : dependency 추가 (pom.xml)
+
+
+
+* jackson series : json
+jackson-mapper
+jackson-databind
+
+-> REST (ful) :
+GET api/users/1
+{id:1, name:dongheon, ...}
+
+localhost:8080
+127.0.0.1:8080
+
+
+@RequestMapping(method = {RequestMethod.GET})	->	@GetMapping("/")
+@RequestMapping(method = {RequestMethod.POST})	->	@PostMapping("/")
+
+SpringBoot02
+- dependency : spring boot devtools, spring web, thymeleaf
+
+
+"template engine"
+
+backend.springboot.SpringBoot02
+ㄴ controller
+  ㄴ LeafController
+ㄴ dto
+  ㄴ LeafDto
+
+resources
+ㄴ static
+  ㄴ index.html
+    css
+    ㄴ style.css
+    js
+    ㄴ script.js
+
+ㄴ templates
+  ㄴ thyme01.html
+     thyme02.html
+     thyme03.html
+     thyme04.html
+     thyme05.html
+
+localhost:8787/
+127.0.0.1:8787
+
+  / : 최상위
+ ./ : 현재
+../ : 상위
+
+Spring Framework (web springmvc01)
+
+SpringBoot
+
+Thymeleaf "template engine"
+
+----
+
+SpringBoot03
+
+devtools, web, jdbc api, mysql driver, thymeleaf
+
+
+backend.springboot.springboot03
+ㄴ controller
+
+ㄴ model
+   ㄴ dto
+      ㄴ BoardDto
+   ㄴ repository   
+
+ㄴ service
+
+
+
+
+CREATE DATABASE IF NOT EXISTS boarddb;
+
+USE boarddb;
+
+DROP TABLE IF EXISTS board;
+
+CREATE TABLE IF NOT EXISTS board (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    writer VARCHAR(50) NOT NULL,
+    title VARCHAR(200) NOT NULL,
+    content TEXT,
+    createdAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+

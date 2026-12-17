@@ -1,0 +1,74 @@
+tomcat 설치 (web server + web application server) : web application을 서버로 감싸줄거야.
+ㄴWAS
+
+[for mac]
+brew install tomcat
+
+brew searvices list
+
+
+[for win]
+공식홈페이지 -> window installer
+
+C:\Program Files\Apache Software Foundation\Tomcat 11.0
+
+-----
+
+* tomcat 삭제 방법
+terminal (관리자권한) -> sc delete Tomcat11
+이후 다시 설치
+
+
+Jakarta EE
+
+* Template : Web application
+
+GroupId : backend.spring
+artifactId : SpringMVC01
+
+----
+
+SpringMVC01
+ㄴmain
+  ㄴjava
+    ㄴbackend.spring.springmvc01
+      ㄴ model
+         ㄴ dto
+            ㄴBoardDto (R)
+         ㄴ repository
+            ㄴBoardDao (I)
+              BoardDaoImpl
+       ㄴ service
+         ㄴ BoardBiz (I)
+            BoardBizImpl
+       ㄴcontroller
+         ㄴ BoardController
+  ㄴresources
+    ㄴmybatis
+      ㄴdb.properties 
+        board-mapper.xml
+  ㄴwebapp
+    ㄴWEB-INF
+       ㄴspring
+         ㄴappServlet
+           ㄴapplication-context.xml
+             servlet-context.xml
+         ㄴsqls
+           ㄴconfig.xml
+       ㄴviews
+         ㄴ ... .jsp
+       ㄴweb.xml
+    ㄴindex.jsp
+
+WAR : Web ARchive
+
+-----
+
+Servlet.java
+
+return "<html>...</html>" +
+       "";
+
+
+html (java)
+

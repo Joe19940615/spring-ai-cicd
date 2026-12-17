@@ -1,0 +1,125 @@
+SpringBoot04 -> 게시판 (Board) : .yaml + jpa + mysql
+
+* 검사하지 않는 숙제! (이 둘의 차이는 뭘까?)
+.save()
+.saveAndFlush() 
+
+-----
+
+SpringBoot05 : SpringBoot04 + filter + login (Member)
+java 25
+Maven
+jar
+yaml
++
+spring boot devtools, spring web, thymeleaf, spring data jpa, mysql driver
+
+ㄴ filter
+  ㄴ LoginCheckFilter
+ㄴ controller
+  ㄴ MemberController
+ㄴ model
+  ㄴ dto
+    ㄴ MemberDto
+  ㄴ repository
+    ㄴ MemberRepository (I)
+ㄴ service
+  ㄴ MemberService (I)
+     MemberServiceImpl
+
+
+* 검사하지 않는 숙제!
+session
+cookie
+
+http://localhost:8787/board/list
+
+-----
+
+SpringBoot06
+java 25
+Maven
+jar
+yaml
++
+spring boot dev tools, spring web, thymeleaf, spring security, spring data jpa, mysql driver, lombok
+
+
+
+ㄴ config
+  ㄴ SecurityConfig
+
+
+
+
+SpringBoot07 : Rest(ful)
+java 25
+Maven
+jar
+yaml
++
+spring boot devtools, spring web, spring data jpa, mysql driver
+
+ㄴ controller
+ㄴ model
+  ㄴ dto
+    ㄴ MemberDto
+       Role (E)
+  ㄴ repository
+    ㄴ MemberRepository (I)
+ㄴ service
+
+
+
+org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'filterChain' defined in class path resource [backend/springboot/springboot06/config/SecurityConfig.class]: Failed to instantiate [[org.springframework.security.web](http://org.springframework.security.web).SecurityFilterChain]: Factory method 'filterChain' threw exception with message: pattern must start with a /
+
+	at [org.springframework.beans.factory.support](http://org.springframework.beans.factory.support).ConstructorResolver.instantiate(ConstructorResolver.java:657) ~[spring-beans-7.1.0.jar:7.1.0]
+
+	at [org.springframework.beans.factory.support](http://org.springframework.beans.factory.support).ConstructorResolver.instantiateUsingFactoryMethod(ConstructorResolver.java:645) ~[spring-beans-7.1.0.jar:7.1.0]
+
+	at [org.springframework.beans.factory.support](http://org.springframework.beans.factory.support).AbstractAutowireCapableBeanFactory.instantiateUsingFactoryMethod(AbstractAutowireCapableBeanFactory.java:1358) ~[spring-beans-7.1.0.jar:7.1.0]
+
+	at [org.springframework.beans.factory.support](http://org.springframework.beans.factory.support).AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1190) ~[spring-beans-7.1.0.jar:7.1.0]
+
+	at [org.springframework.beans.factory.support](http://org.springframework.beans.factory.support).AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:563) ~[spring-beans-7.1.0.jar:7.1.0]
+
+	at [org.springframework.beans.factory.support](http://org.springframework.beans.factory.support).AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:523) ~[spring-beans-7.1.0.jar:7.1.0]
+
+	at [org.springframework.beans.factory.support](http://org.springframework.beans.factory.support).AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:346) ~[spring-beans-7.1.0.jar:7.1.0]
+
+	at [org.springframework.beans.factory.support](http://org.springframework.beans.factory.support).DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:371) ~[spring-beans-7.1.0.jar:7.1.0]
+
+	at [org.springframework.beans.factory.support](http://org.springframework.beans.factory.support).AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:344) ~[spring-beans-7.1.0.jar:7.1.0]
+
+	at [org.springframework.beans.factory.support](http://org.springframework.beans.factory.support).AbstractBeanFactory.getBean(AbstractBeanFactory.java:198) ~[spring-beans-7.1.0.jar:7.1.0]
+
+	at [org.springframework.beans.factory.support](http://org.springframework.beans.factory.support).DefaultListableBeanFactory.instantiateSingleton(DefaultListableBeanFactory.java:1222) ~[spring-beans-7.1.0.jar:7.1.0]
+
+	at [org.springframework.beans.factory.support](http://org.springframework.beans.factory.support).DefaultListableBeanFactory.preInstantiateSingleton(DefaultListableBeanFactory.java:1188) ~[spring-beans-7.1.0.jar:7.1.0]
+
+	at [org.springframework.beans.factory.support](http://org.springframework.beans.factory.support).DefaultListableBeanFactory.preInstantiateSingletons(DefaultListableBeanFactory.java:1118) ~[spring-beans-7.1.0.jar:7.1.0]
+
+	at [org.springframework.context.support](http://org.springframework.context.support).AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:995) ~[spring-context-7.1.0.jar:7.1.0]
+
+	at [org.springframework.context.support](http://org.springframework.context.support).AbstractApplicationContext.refresh(AbstractApplicationContext.java:622) ~[spring-context-7.1.0.jar:7.1.0]
+
+	at [org.springframework.boot.web](http://org.springframework.boot.web).server.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:131) ~[spring-boot-web-server-4.2.0.jar:4.2.0]
+
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:742) ~[spring-boot-4.2.0.jar:4.2.0]
+
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:431) ~[spring-boot-4.2.0.jar:4.2.0]
+
+	at [org.springframework.boot.SpringApplication.run](http://org.springframework.boot.SpringApplication.run)(SpringApplication.java:309) ~[spring-boot-4.2.0.jar:4.2.0]
+
+	at [org.springframework.boot.SpringApplication.run](http://org.springframework.boot.SpringApplication.run)(SpringApplication.java:1354) ~[spring-boot-4.2.0.jar:4.2.0]
+
+	at [org.springframework.boot.SpringApplication.run](http://org.springframework.boot.SpringApplication.run)(SpringApplication.java:1343) ~[spring-boot-4.2.0.jar:4.2.0]
+
+	at backend.springboot.springboot06.SpringBoot06Application.main([SpringBoot06Application.java:10](http://SpringBoot06Application.java:10)) ~[classes/:na]
+
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[na:na]
+
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[na:na]
+
+	at [org.springframework.boot.devtools.restart.RestartLauncher.run](http://org.springframework.boot.devtools.restart.RestartLauncher.run)(RestartLauncher.java:40) ~[spring-boot-devtools-4.2.0.jar:4.2.0]
+

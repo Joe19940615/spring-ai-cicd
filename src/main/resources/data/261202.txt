@@ -1,0 +1,72 @@
+spring.jpa.
+jpa01
+jpa02
+ㄴ Role (E)
+   Address (R)
+   Member
+   JpaMain
+jpa03
+ㄴ Member
+   Team
+   JpaMain
+jpa04
+ㄴ Member
+   Team
+   JpaMain
+jpa05
+ㄴ Member
+   Team
+   MemberDto
+   JpaMain
+
+
+
+
+
+
+-----
+
+
+
+[Hibernate] 
+    select
+        t1_0.id,
+        t1_0.name 
+    from
+        team04 t1_0 
+    where
+        t1_0.id=?
+id : 1 	 name : hong-gd 	 team : developer
+id : 2 	 name : kim-sd 	 team : developer
+[Hibernate] 
+    select
+        t1_0.id,
+        t1_0.name 
+    from
+        team04 t1_0 
+    where
+        t1_0.id=?
+id : 3 	 name : lee-ss 	 team : engineer
+
+
+
+[Hibernate] 
+    select
+        m1_0.id,
+        m1_0.name,
+        t1_0.id,
+        t1_0.name 
+    from
+        member04 m1_0 
+    join
+        team04 t1_0 
+            on t1_0.id=m1_0.team_id
+id : 1 	 name : hong-gd 	 team : developer
+id : 2 	 name : kim-sd 	 team : developer
+id : 3 	 name : lee-ss 	 team : engineer
+
+
+
+
+
+

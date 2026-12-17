@@ -1,0 +1,120 @@
+12월 04, 2026 2:12:13 오후 jakarta.persistence.spi.PersistenceProviderResolverHolder$DefaultPersistenceProviderResolver log
+경고: jakarta.persistence.spi::No valid providers found.
+[main] ERROR spring.jpa.query.QueryDSLMain - query dsl error
+jakarta.persistence.PersistenceException: No Persistence provider for EntityManager named jpa
+	at jakarta.persistence.Persistence.createEntityManagerFactory(Persistence.java:96)
+	at jakarta.persistence.Persistence.createEntityManagerFactory(Persistence.java:66)
+	at spring.jpa.query.QueryDSLMain.main(QueryDSLMain.java:29)
+jakarta.persistence.PersistenceException: No Persistence provider for EntityManager named jpa
+	at jakarta.persistence.Persistence.createEntityManagerFactory(Persistence.java:96)
+	at jakarta.persistence.Persistence.createEntityManagerFactory(Persistence.java:66)
+	at spring.jpa.query.QueryDSLMain.main(QueryDSLMain.java:29)
+
+
+
+
+
+com.querydsl.core.NonUniqueResultException: jakarta.persistence.NonUniqueResultException: Query did not return a unique result: 3 results were returned
+	at com.querydsl.jpa.impl.AbstractJPAQuery.fetchOne(AbstractJPAQuery.java:331)
+	at spring.jpa.query.QueryDSLMain.selectExam(QueryDSLMain.java:69)
+	at spring.jpa.query.QueryDSLMain.main(QueryDSLMain.java:30)
+Caused by: jakarta.persistence.NonUniqueResultException: Query did not return a unique result: 3 results were returned
+	at org.hibernate.internal.ExceptionConverterImpl.convert(ExceptionConverterImpl.java:122)
+	at org.hibernate.query.spi.AbstractSelectionQuery.getSingleResult(AbstractSelectionQuery.java:299)
+	at com.querydsl.jpa.impl.AbstractJPAQuery.getSingleResult(AbstractJPAQuery.java:214)
+	at com.querydsl.jpa.impl.AbstractJPAQuery.fetchOne(AbstractJPAQuery.java:326)
+	... 2 more
+Caused by: org.hibernate.NonUniqueResultException: Query did not return a unique result: 3 results were returned
+	at org.hibernate.query.spi.AbstractSelectionQuery.uniqueElement(AbstractSelectionQuery.java:308)
+	at org.hibernate.query.spi.AbstractSelectionQuery.getSingleResult(AbstractSelectionQuery.java:296)
+	... 4 more
+
+
+-----
+
+* 차이점!
+.fetchOne();
+.fetchFirst();
+
+* 공부해보기!
+jpa -> n+1 문제
+
+SpringBoot04
+- Type : Maven
+- Java : 25
+- Configuration : YAML
+- dependencies : spring boot devtools, spring web, thymeleaf, mysql driver, spring data jpa
+
+backend.springboot.springboot04
+ㄴ controller
+  ㄴ BoardController
+ㄴ service
+  ㄴ BoardService (I)
+     BoardServiceImpl
+ㄴ model
+  ㄴ dto
+    ㄴ BoardDto
+  ㄴ repository
+    ㄴ BoardRepository (I)
+
+resources/
+ㄴ application.yaml
+  ㄴ templates
+    ㄴ index.html
+       board/
+
+키:
+  키: 단어
+
+
+
+dialect : 각 database마다 조금씩 다른 SQL 문법을 hibernate 문법에 맞춰줌!
+
+
+
+```
+Whitelabel Error Page
+This application has no explicit mapping for /error, so you are seeing this as a fallback.
+
+Fri Dec 04 16:49:35 KST 2026
+There was an unexpected error (type=Not Found, status=404).
+No static resource board/list.
+org.springframework.web.servlet.resource.NoResourceFoundException: No static resource board/list for request '/board/list'.
+	at org.springframework.web.servlet.resource.ResourceHttpRequestHandler.handleRequest(ResourceHttpRequestHandler.java:527)
+	at org.springframework.web.servlet.mvc.HttpRequestHandlerAdapter.handle(HttpRequestHandlerAdapter.java:50)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:963)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:866)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1001)
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:890)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:622)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:872)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:710)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:132)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:59)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:199)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:164)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:77)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:540)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:86)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:71)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:347)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:411)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:71)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:1308)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:2202)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:74)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:947)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:481)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:74)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+```

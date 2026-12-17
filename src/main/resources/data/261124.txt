@@ -1,0 +1,80 @@
+AOP
+
+aop04.autoproxy
+ㄴ Worker (I)
+   Developer
+   Engineer
+   MyAspect
+   AopMain
+aop05.pointcut
+ㄴ Worker (I)
+   Developer
+   Engineer
+   MyAspect
+   AopMain
+aop06.component
+ㄴ Worker (I)
+   Developer
+   Engineer
+   MyAspect
+   AopMain
+resources
+ㄴ aop04.xml
+   aop05.xml
+   aop06.xml
+
+Spring05
+ㄴ mybatis01.basic/
+  ㄴ MybatisMain
+     BoardDto (R)
+     BoardMapper (I)
+
+ㄴ resources
+  ㄴ db.properties
+     mybatis-config.xml
+     mybatis-mapper.xml
+
+
+
+-----
+
+		ORM
+Java <- MyBatis (configuration.xml + mapper.xml) -> Database
+
+
+
+configuration.xml : 설정
+mapper.xml : sql
+
+mapper interface
+
+사용
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,115 @@
+backend.springboot.springboot03
+ㄴ controller
+   BoardController
+ㄴ model
+  ㄴ dto
+    ㄴ BoardDto
+  ㄴ repository
+    ㄴ BoardDao (I)
+       BoardDaoImpl
+ㄴ service
+  ㄴ BoardService (I)
+     BoardServiceImpl
+
+templates
+ㄴ board/
+   ㄴ list.html
+      insert.html
+      detail.html
+      update.html
+   index.html
+
+
+
+-------
+
+ResultSet rs = ....
+
+List<Person> list =...
+while(rs.next()) {
+    Person person = new Person();
+    person.setName(rs.getString("name"));
+    ...
+    list.append(person);
+}
+
+
+----
+
+String sql = "SELECT id, writer, title, content, createdAt FROM board WHERE writer = ?";
+
+PreparedStatement pstm = conn.prepareStatement(sql);
+pstm.setString(1, writer);
+
+ResultSet rs = pstm.executeQuery();
+
+List<BoardDto> list = new ArrayList<>();
+while (rs.next()) {
+    BoardDto dto = new BoardDto();
+        board.setId(rs.getInt("id"));
+        board.setWriter(rs.getString("writer"));
+        board.setTitle(rs.getString("title"));
+        board.setContent(rs.getString("content"));
+        board.setCreatedAt(rs.getObject("createdAt", LocalDateTime.class));
+   list.append(dto);
+}
+
+return list;
+
+
+-----
+
+   // mapRow();
+   private final RowMapper<BoardDto> rowMapper = (rs, rowNum) -> {
+        BoardDto board = new BoardDto();
+
+        board.setId(rs.getInt("id"));
+        board.setWriter(rs.getString("writer"));
+        board.setTitle(rs.getString("title"));
+        board.setContent(rs.getString("content"));
+        board.setCreatedAt(rs.getObject("createdAt", LocalDateTime.class));
+
+        return board;
+    };
+
+    public List<BoardDto> findAllByWriter(String writer) {
+        String sql = "SELECT id, writer, title, content, createdAt FROM board WHERE writer = ?";
+
+        return jdbcTemplate.query(sql, rowMapper, writer);
+    }
+
+JakartaPersistenceApi
+src/main/
+java/
+spring.jpa/
+ㄴ jpa01
+  ㄴ Member
+     JpaMain
+
+resource/META-INF/
+ㄴ persistence.xml
+
+dependencies : jakarta.persistence-api, hibernate-core, mysql-connector-j, slf4j-simple
+
+
+---
+
+mysql> use jpa;
+Database changed
+mysql> show tables;
++---------------+
+| Tables_in_jpa |
++---------------+
+| member        |
+| member_seq    |
++---------------+
+2 rows in set (0.008 sec)
+
+mysql> select * from member;
++----+----------+
+| id | name     |
++----+----------+
+|  1 | dongheon |
++----+----------+
+1 row in set (0.008 sec)
+

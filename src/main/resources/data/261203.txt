@@ -1,0 +1,58 @@
+jpa05.JpaMain.bulkUpdateExam()
+bulk 전 : 10
+bulk 후 (clear 전) : 10
+clear 후 : 10
+find 후 : 40
+
+jpa06
+ㄴ Address
+   Member
+   AdminMember
+   UserMember
+   Team
+   JpaMain
+
+
+mysql -u root -p
+1234
+
+use jpa;
+
+select * from member06;
++-------+----+---------+-------+-------+-------+---------+-----------+---------+
+| score | id | team_id | role  | city  | grade | name    | street    | zipcode |
++-------+----+---------+-------+-------+-------+---------+-----------+---------+
+|   100 |  1 |       1 | USER  | seoul | NULL  | hong-gd | kangnam   | 12345   |
+|  NULL |  2 |       1 | ADMIN | suwon | A     | kim-sd  | yeongtong | 23456   |
++-------+----+---------+-------+-------+-------+---------+-----------+---------+
+
+jpa07
+ㄴ Member
+   Team
+
+select * from member07;
++----+---------+--------+
+| id | team_id | name   |
++----+---------+--------+
+|  2 |       1 | kim-sd |
++----+---------+--------+
+
+jpa08
+ㄴ Member
+   JpaMain
+
+
+JPA : ORM (Object Relational Mapping) -> Object (query 작성할 필요 X)
+ㄴ Query DSL
+
+
+JpaQueryDSL
+ㄴ spring.jpa.query
+   ㄴ Member
+      Team
+      QueryDSLMain
+
+ㄴ META-INF/
+   ㄴ persistence.xml
+
+

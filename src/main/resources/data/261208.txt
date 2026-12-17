@@ -1,0 +1,46 @@
+SpringBoot05 : + login + filter
+
+SpringBoot06 : + security
+
+SpringBoot07 : Rest(ful)
+
+controller
+  ㄴ MemberController
+model
+  ㄴ dto
+  ㄴ repository
+    ㄴ MemberRepository (I)
+service
+  ㄴ MemberService (I)
+     MemberServiceImpl
+
+resources
+ㄴ static
+  ㄴ index.html
+
+```
+
+@ SpringBoot08 : jwt
+
+JWT : Header.Payload.Signature
+- header : type + hash algorithm
+- payload : data
+- signature : header + payload 후 hash algorithm으로 무결성 검증
+
+# SecurityConfig
+
+SessionCreationPolicy.STATELESS : server 는 token의 유효성만 검사 (session에 정보를 담지 않는다!)
+
+
+SpringBoot09 : file upload
+- dependencies : spring web
+
+
+config
+controller
+ㄴ FileController
+model.dto
+ㄴ FileDto (R)
+service
+ㄴ FileService
+
